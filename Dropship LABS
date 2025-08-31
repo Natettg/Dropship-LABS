@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ultimate Product Explorer</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f7f7f7;
+        }
+        header {
+            background-color: #222;
+            color: white;
+            text-align: center;
+            padding: 1em 0;
+        }
+        section {
+            margin: 20px;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+        }
+        input {
+            padding: 10px;
+            margin: 5px 0;
+        }
+        button {
+            padding: 10px 20px;
+            cursor: pointer;
+        }
+        #products-container, #trending-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .product-card {
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            padding: 10px;
+            width: 150px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Ultimate Product Explorer</h1>
+    </header>
+
+    <section id="signup-section">
+        <h2>Sign Up</h2>
+        <input type="password" id="signup-password" placeholder="Enter main password">
+        <button onclick="signup()">Sign Up</button>
+        <p id="signup-message"></p>
+    </section>
+
+    <section id="explore-section">
+        <h2>Explore Products</h2>
+        <input type="text" id="product-search" placeholder="Find a product..." oninput="searchProducts()">
+        <div id="products-container"></div>
+        <button onclick="loadMoreProducts()">Load More</button>
+    </section>
+
+    <section id="trending-section">
+        <h2>Trending Products</h2>
+        <div id="trending-container"></div>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 Ultimate Product Explorer</p>
+    </footer>
+
+    <script>
+        const adminPassword = "Nathan_2009$$";
+
+        function signup() {
+            const password = document.getElementById("signup-password").value;
+            const message = document.getElementById("signup-message");
+
+            if (password === adminPassword) {
+                message.textContent = "Welcome, Admin!";
+                message.style.color = "green";
+            } else {
+                message.textContent = "Incorrect password!";
+                message.style.color = "red";
+            }
+        }
+
+        let products = [
+            {name: "Laptop", price: "$999", img: "https://via.placeholder.com/100"},
+            {name: "Smartphone", price: "$499", img: "https://via.placeholder.com/100"},
+            {name: "Headphones", price: "$199", img: "https://via.placeholder.com/100"},
+            {name: "Camera", price: "$799", img: "https://via.placeholder.com/100"},
+            {name: "Smartwatch", price: "$299", img: "https://via.placeholder.com/100"},
+            {name: "Tablet", price: "$399", img: "https://via.placeholder.com/100"},
+            {name: "Monitor", price: "$249", img: "https://via.placeholder.com/100"},
+            {name: "Keyboard", price: "$99", img: "https://via.placeholder.com/100"},
+            {name: "Mouse", price: "$49", img: "https://via.placeholder.com/100"},
+            {name: "Speaker", price: "$149", img: "https://via.placeholder.com/100"}
+        ];
+
+        let displayed = 0;
+        const perLoad = 3;
+
+        function loadMoreProducts() {
+            const container = document.getElementById("products-container");
+            for (let i = displayed; i < displayed + perLoad && i < products.length; i++) {
+                const prod = products[i];
+                const card = document.createElement("div");
+                card.className = "product-card";
+                card.innerHTML = `<img src="${prod.img}" width="100"><h3>${prod.name}</h3><p>${prod.price}</p>`;
+                container.appendChild(card);
+            }
+            displayed += perLoad;
+        }
+
+        function searchProducts() {
+            const query = document.getElementById("product-search").value.toLowerCase();
+            const container = document.getElementById("products-container");
+            container.innerHTML = "";
+            products.filter(p => p.name.toLowerCase().includes(query)).forEach(prod => {
+                const card = document.createElement("div");
+                card.className = "product-card";
+                card.innerHTML = `<img src="${prod.img}" width="100"><h3>${prod.name}</h3><p>${prod.price}</p>`;
+                container.appendChild(card);
+            });
+        }
+
+        function loadTrending() {
+            const trending = document.getElementById("trending-container");
+            trending.innerHTML = "";
+            products.slice(0, 3).forEach(prod => {
+                const card = document.createElement("div");
+                card.className = "product-card";
+                card.innerHTML = `<img src="${prod.img}" width="100"><h3>${prod.name}</h3><p>${prod.price}</p>`;
+                trending.appendChild(card);
+            });
+        }
+
+        loadMoreProducts();
+        loadTrending();
+    </script>
+</body>
+</html>
